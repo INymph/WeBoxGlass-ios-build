@@ -113,7 +113,7 @@ struct VideoSourcesView: View {
                     isImportingMedia = true
                 } label: {
                     Label("本地文件", systemImage: "folder.fill")
-                        .font(.subheadline.semibold())
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 11)
