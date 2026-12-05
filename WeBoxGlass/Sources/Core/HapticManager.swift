@@ -98,19 +98,20 @@ enum GlobalHapticSwizzler {
 
 private extension UIControl {
     @objc func webox_sendAction(_ action: Selector, to target: Any?, for event: UIEvent?) {
-        // Trigger subtle haptic for UIKit controls (toggles, sliders, segmented controls, nav buttons)
-        Task { @MainActor in
-            if self is UISwitch {
-                HapticManager.shared.trigger(.medium)
-            } else if self is UISegmentedControl {
-                HapticManager.shared.trigger(.selection)
-            } else if self is UISlider {
-                // Avoid spamming haptics on continuous slider drag
-                if event?.allTouches?.first?.phase == .ended {
+        // Trigger subtle haptic for UIKit controls without spawning async Task overhead
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                if self is UISwitch {
+                    HapticManager.shared.trigger(.medium)
+                } else if self is UISegmentedControl {
+                    HapticManager.shared.trigger(.selection)
+                } else if self is UISlider {
+                    if event?.allTouches?.first?.phase == .ended {
+                        HapticManager.shared.trigger(.light)
+                    }
+                } else {
                     HapticManager.shared.trigger(.light)
                 }
-            } else {
-                HapticManager.shared.trigger(.light)
             }
         }
         webox_sendAction(action, to: target, for: event)

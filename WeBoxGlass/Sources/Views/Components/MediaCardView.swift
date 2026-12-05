@@ -7,7 +7,10 @@ struct MediaPosterCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack(alignment: .bottomLeading) {
-                AsyncImage(url: URL(string: item.poster ?? "")) { phase in
+                AsyncImage(
+                    url: URL(string: item.poster ?? ""),
+                    transaction: Transaction(animation: nil)
+                ) { phase in
                     switch phase {
                     case .success(let image):
                         image
@@ -67,7 +70,7 @@ struct MediaPosterCard: View {
             .padding(.bottom, 6)
         }
         .padding(8)
-        .liquidGlass(cornerRadius: 22, tint: .white, tintOpacity: 0.05)
+        .liquidGlass(cornerRadius: 20, tint: .white, tintOpacity: 0.05, shadowRadius: 0, interactive: false)
     }
 }
 

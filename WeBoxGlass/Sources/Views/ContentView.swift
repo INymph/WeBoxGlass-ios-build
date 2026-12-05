@@ -21,25 +21,18 @@ enum AppTab: String, CaseIterable, Identifiable {
 struct ContentView: View {
     @EnvironmentObject private var player: PlayerManager
     @State private var selectedTab: AppTab = .podcasts
+    @Namespace private var tabNamespace
 
     var body: some View {
         ZStack(alignment: .bottom) {
             LiquidAmbientBackground()
 
-            NavigationStack {
-                Group {
-                    switch selectedTab {
-                    case .video:
-                        VideoSourcesView()
-                    case .podcasts:
-                        PodcastsView()
-                    case .radio:
-                        RadioView()
-                    case .settings:
-                        SettingsView()
-                    }
-                }
-                .toolbar(.hidden, for: .navigationBar)
+            // Keep all tabs alive in memory for instant 0ms tab switching
+            ZStack {
+                tabContainer(.video) { VideoSourcesView() }
+                tabContainer(.podcasts) { PodcastsView() }
+                tabContainer(.radio) { RadioView() }
+                tabContainer(.settings) { SettingsView() }
             }
 
             // Floating Mini Player + Liquid Glass Tab Bar
@@ -59,14 +52,26 @@ struct ContentView: View {
         }
     }
 
+    @ViewBuilder
+    private func tabContainer<Content: View>(_ tab: AppTab, @ViewBuilder content: () -> Content) -> some View {
+        let isActive = selectedTab == tab
+        NavigationStack {
+            content()
+                .toolbar(.hidden, for: .navigationBar)
+        }
+        .opacity(isActive ? 1 : 0)
+        .allowsHitTesting(isActive)
+        .accessibilityHidden(!isActive)
+        .zIndex(isActive ? 1 : 0)
+    }
+
     private var floatingTabBar: some View {
         HStack(spacing: 6) {
             ForEach(AppTab.allCases) { tab in
                 let isSelected = selectedTab == tab
                 Button {
-                    withAnimation(.spring(response: 0.34, dampingFraction: 0.78)) {
-                        selectedTab = tab
-                    }
+                    guard selectedTab != tab else { return }
+                    selectedTab = tab
                 } label: {
                     VStack(spacing: 4) {
                         Image(systemName: tab.icon)
@@ -84,10 +89,12 @@ struct ContentView: View {
                                 .overlay(
                                     Capsule().strokeBorder(Color.cyan.opacity(0.42), lineWidth: 0.8)
                                 )
+                                .matchedGeometryEffect(id: "activeTabPill", in: tabNamespace)
                         }
                     }
                 }
                 .buttonStyle(LiquidGlassButtonStyle(haptic: .selection, scaleAmount: 0.94))
+                .animation(.spring(response: 0.28, dampingFraction: 0.78), value: selectedTab)
             }
         }
         .padding(.horizontal, 8)
