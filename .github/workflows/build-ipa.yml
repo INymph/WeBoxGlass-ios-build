@@ -1,0 +1,57 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    name: Build WeBoxGlass (Unsigned IPA)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS archive
+        run: |
+          xcodebuild \
+            -project WeBoxGlass.xcodeproj \
+            -scheme WeBoxGlass \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/WeBoxGlass.xcarchive" \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R "build/WeBoxGlass.xcarchive/Products/Applications/WeBoxGlass.app" build/ipa/Payload/
+          cd build/ipa
+          zip -qry "../../WeBoxGlass-unsigned.ipa" Payload
+          cd ../..
+          ls -lh WeBoxGlass-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WeBoxGlass-unsigned-ipa
+          path: WeBoxGlass-unsigned.ipa
+          retention-days: 30

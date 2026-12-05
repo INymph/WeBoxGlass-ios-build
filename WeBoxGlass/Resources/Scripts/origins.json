@@ -1,0 +1,67 @@
+{
+  "widget.js": {
+    "upstream": "core/src/main/resources/runtime/widget.js",
+    "upstreamSHA256": "de98e2d454b89372318550b455c1846c4df715b439177184c67c7511f19a442c",
+    "adaptedSHA256": "86c8c22cc2f1238652ad2f0041859b8bc24f98c0543303330ab0294050684bb4",
+    "localPatches": [
+      "0.1.101: Widget.crypto.gzip delegated to the bounded native libz host; original upstream base retained",
+      "imageDecoder backed by native CBC image loader",
+      "CENC indexed MP4 is backed by the native token-protected stream reader"
+    ]
+  },
+  "webox.js": {
+    "upstream": "core/src/main/resources/runtime/webox.js",
+    "upstreamSHA256": "185ffe030f5a36915ceeec0acfb0ba7927bdf82a587bb401fb44a72ab174959e",
+    "adaptedSHA256": "6b15ce9f3a1094f535baa8937a0e2ec5cd58cfbdd981f5ad01b4e556cc828d1f",
+    "localPatches": [
+      "compute capability is provided by the isolated native WebKit Worker host",
+      "encrypted image paths are source-owned opaque Keychain references",
+      "CENC stream declarations require a real indexed MP4 host and cannot mix processors/manifests",
+      "Android 0.1.105 card summaries and detail subtitles ported onto the existing iOS runtime",
+      "Live adapter channel groups travel separately from programme labels and play identities",
+      "Android 0.1.141 inline source icons, refreshable filters and applied filter pagination; VOD backdrop metadata",
+      "Android 0.2.1 built-in audio home batch and per-section progress; native iOS host validates and delivers each result"
+    ]
+  },
+  "cheerio.js": {
+    "upstream": "core/src/main/resources/runtime/cheerio.js",
+    "upstreamSHA256": "888c17a5164c502eba700526236c986a427aa3beb1403d943187a3990b20f39c",
+    "adaptedSHA256": "888c17a5164c502eba700526236c986a427aa3beb1403d943187a3990b20f39c"
+  },
+  "cryptojs.js": {
+    "upstream": "core/src/main/resources/runtime/cryptojs.js",
+    "upstreamSHA256": "5f2dcbd9d6d66892259c3e779ae8bf9d4c9ea6104bb91b7631b7f7835eafa2ef",
+    "adaptedSHA256": "5f2dcbd9d6d66892259c3e779ae8bf9d4c9ea6104bb91b7631b7f7835eafa2ef"
+  },
+  "web-licenses.txt": {
+    "upstream": "core/src/main/resources/runtime/web-licenses.txt",
+    "upstreamSHA256": "eecfceef81f8a216db0237a86ab5ec2cd512ef62aafba0b8f82f17948c99be68",
+    "adaptedSHA256": "1673e4a6a6acfad22539c454642f9020c49ab744901876187204c14d9b437d21"
+  },
+  "compute-worker.js": {
+    "upstream": "app/src/main/assets/compute-worker.js",
+    "upstreamSHA256": "8695ca9dad6681d6c0475a935176e4d2f5097cd358fb8498171a1e0c26cb3694",
+    "adaptedSHA256": "65a85c6dca920a60938eb4e48a195216eee23e50155e5adeaab5ce819fcf2679",
+    "localPatches": [
+      "CPU-only worker, UTF-8 result budget, no app/native bridge or nested worker access"
+    ]
+  },
+  "compute-host.js": {
+    "upstream": "app/src/main/assets/compute-host.js",
+    "upstreamSHA256": "0a5374889bae1df7e89abd1509e6e037030d524e7be9e0505872ee11742337e2",
+    "adaptedSHA256": "7eb0839ea8ab548a53a6d54020b3b43a99e2a7d7a3cadd04af0855eb85cc77c2",
+    "localPatches": [
+      "native WKScriptMessage token relay, bounded replies, terminate/revoke cleanup"
+    ]
+  },
+  "xptv-compat.js": {
+    "upstream": "core/src/main/resources/runtime/xptv.js",
+    "upstreamSHA256": "df58ee30f30ddee3d3f92b2ed8f2b7dec278e5c53324375f2ee82c2b217fa08c",
+    "adaptedSHA256": "c1366f5655a0e47f3bf990fb46121410cd9499cee20563cba16643af5a8ba300"
+  },
+  "legacy-adapter.js": {
+    "source": "Local iOS Widget/XPTV adaptation; public WeBox.define schema unchanged",
+    "adaptedSHA256": "926c1b5be713d5504fe98c63dc3e61e7e1577dd83b00120c1dcb04b3b73f97c3",
+    "note": "Lazy directory navigation; content-owned episode mappings; bounded exact-ID catalogue replay and opaque public route recovery; built-in audio retained, no built-in video."
+  }
+}
